@@ -1,0 +1,23 @@
+<!-- fixed/templates/index.html -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Safe Posts</title>
+  </head>
+  <body>
+    <h1>Safe Posts (sanitized/escaped)</h1>
+    <form method="post" action="/post">
+      <input name="text" placeholder="Enter post" />
+      <button>Post</button>
+    </form>
+
+    <ul>
+      {% for p in posts %}
+        <!-- Safe: Jinja auto-escapes (we stored sanitized/escaped text) -->
+        <li>{{ p }}</li>
+      {% endfor %}
+    </ul>
+    <p>Try the same payload — it should NOT trigger an alert.</p>
+  </body>
+</html>

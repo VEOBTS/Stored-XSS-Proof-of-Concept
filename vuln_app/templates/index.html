@@ -1,0 +1,23 @@
+<!-- vuln/templates/index.html -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Vulnerable Posts</title>
+  </head>
+  <body>
+    <h1>Vulnerable Posts (stored XSS)</h1>
+    <form method="post" action="/post">
+      <input name="text" placeholder="Enter post" />
+      <button>Post</button>
+    </form>
+
+    <ul>
+      {% for p in posts %}
+        <!-- Vulnerable: unescaped output -->
+        <li>{{ p | safe }}</li>
+      {% endfor %}
+    </ul>
+    <p>PoC payload to try: <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></p>
+  </body>
+</html>
